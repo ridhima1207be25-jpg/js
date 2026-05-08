@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>YouTube Playlist Maker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header class="app-header">
+      <h1>YouTube Playlist Maker</h1>
+      <p class="help-text">Step 1: Create playlist -> Step 2: Add YouTube URL -> Step 3: Open from My Playlists</p>
+      <button id="clearAllBtn" class="danger-btn">Clear All Playlists</button>
+    </header>
+
+    <div class="top-grid">
+      <section class="box">
+        <h2>1) Create Playlist</h2>
+        <label for="playlistNameInput">Playlist Name</label>
+        <input id="playlistNameInput" type="text" placeholder="Example: Study Songs">
+        <button id="createPlaylistBtn">Create Playlist</button>
+      </section>
+
+      <section class="box">
+        <h2>2) Add YouTube URL</h2>
+        <label for="playlistSelect">Select Playlist</label>
+        <select id="playlistSelect"></select>
+
+        <label for="videoTitleInput">Video Title</label>
+        <input id="videoTitleInput" type="text" placeholder="Example: Lo-fi Beats">
+
+        <label for="videoUrlInput">YouTube URL</label>
+        <input id="videoUrlInput" type="url" placeholder="https://www.youtube.com/watch?v=...">
+
+        <button id="addVideoBtn">Add URL To Playlist</button>
+      </section>
+    </div>
+
+    <section class="box playlists-box">
+      <h2>3) My Playlists</h2>
+      <div id="playlistsContainer"></div>
+    </section>
+
+    <section class="box player-box">
+      <h2>4) In-App Player</h2>
+      <p id="nowPlayingText" class="empty-text">Pick any playlist and click "Play Full Playlist".</p>
+      <div class="player-frame-wrap">
+        <iframe
+          id="playlistPlayerFrame"
+          title="YouTube Playlist Player"
+          src=""
+          allow="autoplay; encrypted-media; picture-in-picture"
+          allowfullscreen
+        ></iframe>
+      </div>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
